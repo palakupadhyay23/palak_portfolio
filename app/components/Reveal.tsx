@@ -1,8 +1,12 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-/** Fades its children in when they scroll into view. */
+/**
+ * Fades its children in when they scroll into view.
+ * Server HTML is fully visible; the hidden "pending" state is only applied here,
+ * in the browser, right before the first paint after hydration.
+ */
 export default function Reveal({
   children,
   delay = 0,
@@ -14,9 +18,10 @@ export default function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    el.classList.add("pending");
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

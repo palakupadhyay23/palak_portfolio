@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Counts from 0 to `value` once the number scrolls into view. */
+/**
+ * Counts from 0 to `value` once the number scrolls into view.
+ * The server HTML already shows the final value, so the real number is
+ * visible even if the page's JavaScript never runs.
+ */
 export default function CountUp({
   value,
   suffix = "",
@@ -15,7 +19,7 @@ export default function CountUp({
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(value);
 
   useEffect(() => {
     const el = ref.current;

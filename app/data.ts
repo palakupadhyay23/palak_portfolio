@@ -12,7 +12,7 @@ export const profile = {
   linkedinHandle: "in/palak23upadhyay",
   github: "https://github.com/palakupadhyay23",
   githubHandle: "palakupadhyay23",
-  resume: "/Palak_Upadhyay_Resume.pdf",
+  resume: "https://drive.google.com/file/d/1yGPv0MEm86fPz8skAuYSZL6MRBARFp4Y/view?usp=sharing",
   tagline:
     "I build full-stack, backend and AI-powered systems: semantic search on vector databases, data pipelines at catalog scale, and mobile and web apps people use every day.",
   about: [

@@ -47,7 +47,7 @@ export default function Projects() {
                 </div>
                 <div className="flex flex-wrap justify-end gap-1">
                   {p.categories.map((c) => (
-                    <span key={c} className="rounded-md bg-accent/10 px-2 py-0.5 font-mono text-[11px] text-accent">
+                    <span key={c} className="rounded-full bg-accent/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
                       {c}
                     </span>
                   ))}
@@ -63,7 +63,7 @@ export default function Projects() {
                   ] as const
                 ).map(([k, v]) => (
                   <div key={k}>
-                    <dt className="font-mono text-xs uppercase tracking-wider text-accent-2">{k}</dt>
+                    <dt className="mb-0.5 text-xs font-bold uppercase tracking-[0.15em] text-accent-2">{k}</dt>
                     <dd className="text-muted">{v}</dd>
                   </div>
                 ))}

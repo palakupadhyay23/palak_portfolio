@@ -48,9 +48,14 @@ export default function Nav() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <a href="#top" className="font-mono text-lg font-bold tracking-tight">
-          <span className="gradient-text">&lt;{profile.initials}</span>
-          <span className="text-muted"> /&gt;</span>
+        <a href="#top" className="group flex items-center gap-2.5" aria-label={`${profile.name}, back to top`}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 text-sm font-extrabold text-bg shadow-md shadow-accent/20 transition group-hover:rotate-6">
+            {profile.initials}
+          </span>
+          <span className="hidden leading-tight sm:block">
+            <span className="block text-sm font-bold text-fg">{profile.name}</span>
+            <span className="block text-[11px] text-muted">{profile.title}</span>
+          </span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
